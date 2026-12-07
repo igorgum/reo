@@ -17,6 +17,16 @@ the Windows port of Resident Evil Outbreak (PS2).
 
 > Everyone sees the enemies in the same place, doing the same thing.
 
+## Instantaneous room transitions
+
+> Walk through a door and you are in the next room, with no fade to black and no loading
+> screen.
+
+## Faster online menus
+
+> From NETWORK in the main menu to the area list in a few seconds, without the long waits
+> on the connection and sign-in screens.
+
 ## No more delay when picking up items
 
 > It's as fast as in single player. Doors and other actions respond faster too.
@@ -33,10 +43,6 @@ the Windows port of Resident Evil Outbreak (PS2).
 ## Skip the intro
 
 > Press Start to skip the logos and the opening movie.
-
-## Faster room transitions
-
-> The screen with the room's name goes by quickly.
 
 ## Faster memory card
 
