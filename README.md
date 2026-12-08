@@ -15,7 +15,7 @@ the Windows port of Resident Evil Outbreak (PS2).
 
 ## Enemies no longer teleport/desync
 
-> Everyone sees the enemies in the same place, doing the same thing.
+> Zombies don't teleport all over the place on the client's screen anymore (refactored the netcode to compensate).
 
 ## Instantaneous room transitions
 
@@ -26,12 +26,12 @@ the Windows port of Resident Evil Outbreak (PS2).
 
 ## Faster online menus
 
-> From NETWORK in the main menu to the area list in a few seconds, without the long waits
-> on the connection and sign-in screens.
+> No more long waits on the connection and sign-in screens.
 
 ## No more delay when picking up items
 
-> It's as fast as in single player. Doors and other actions respond faster too.
+> Characters don't hang while trying to pick up items because it is waiting for the server to respond.
+> It's as fast as in single player.
 
 ## Better synchronized player animations
 
@@ -40,7 +40,7 @@ the Windows port of Resident Evil Outbreak (PS2).
 
 ## Skip votes are shown
 
-> When someone presses Start during a cutscene, everyone sees **"1/3 players voted to skip"**.
+> When someone presses Start during a cutscene, everyone sees **"X/Y players voted to skip"**.
 
 <img src="docs/readme/skip-vote.png" alt="A cutscene showing &quot;1/2 players voted to skip&quot;" width="50%">
 
@@ -50,12 +50,11 @@ the Windows port of Resident Evil Outbreak (PS2).
 
 ## Faster memory card
 
-> Saving and loading no longer take several seconds, and the "successfully saved/loaded"
-> messages go away almost at once.
+> Saving and loading no longer take several seconds.
 
 ## Streamlined Character Selection
 
-> No need to check the wiki for stats or character type
+> No need to check the wiki for stats or character type.
 
 <img src="docs/readme/character-select.png" alt="Character select showing a character's type and stats" width="50%">
 
