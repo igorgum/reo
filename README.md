@@ -22,7 +22,7 @@ the Windows port of Resident Evil Outbreak (PS2).
 > Walk through a door and you are in the next room, with no fade to black and no loading
 > screen.
 
-![Walking through a door straight into the next room](docs/readme/room-transition.gif)
+<img src="docs/readme/room-transition.gif" alt="Walking through a door straight into the next room" width="50%">
 
 ## Faster online menus
 
@@ -42,7 +42,7 @@ the Windows port of Resident Evil Outbreak (PS2).
 
 > When someone presses Start during a cutscene, everyone sees **"1/3 players voted to skip"**.
 
-![A cutscene showing "1/2 players voted to skip"](docs/readme/skip-vote.png)
+<img src="docs/readme/skip-vote.png" alt="A cutscene showing &quot;1/2 players voted to skip&quot;" width="50%">
 
 ## Skip the intro
 
@@ -57,7 +57,7 @@ the Windows port of Resident Evil Outbreak (PS2).
 
 > No need to check the wiki for stats or character type
 
-![Character select showing a character's type and stats](docs/readme/character-select.png)
+<img src="docs/readme/character-select.png" alt="Character select showing a character's type and stats" width="50%">
 
 ---
 
