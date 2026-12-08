@@ -49,10 +49,9 @@ the Windows port of Resident Evil Outbreak (PS2).
 > Saving and loading no longer take several seconds, and the "successfully saved/loaded"
 > messages go away almost at once.
 
-## Unlock All cheat fixed (File #1)
+## Streamlined Character Selection
 
-> Unlocks every character, including HUNK, and only costumes that really exist. The
-> nameless characters that could crash the game no longer appear.
+> No need to check the wiki for stats or character type
 
 ---
 
@@ -63,10 +62,6 @@ the Windows port of Resident Evil Outbreak (PS2).
 Setting up the game works the same way as in the original project, so follow
 [its instructions](https://github.com/Ninjacornix/reo). As there, you need your own copy
 of the game.
-
-## Playing online
-
-Everyone in the group should use this version, **including the host**.
 
 ---
 
