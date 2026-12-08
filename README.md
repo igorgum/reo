@@ -49,6 +49,11 @@ the Windows port of Resident Evil Outbreak (PS2).
 > Saving and loading no longer take several seconds, and the "successfully saved/loaded"
 > messages go away almost at once.
 
+## Unlock All cheat fixed (File #1)
+
+> Unlocks every character, including HUNK, and only costumes that really exist. The
+> nameless characters that could crash the game no longer appear.
+
 ---
 
 # Getting started
