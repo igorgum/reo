@@ -10,7 +10,10 @@ param(
     [string]$KitManifestFile2 = '',
     [switch]$SelfContained = $true,
     [string]$ValidationReport = '',
-    [string]$ValidationReportFile2 = ''
+    [string]$ValidationReportFile2 = '',
+    # Folder with prebuilt XINPUT1_4.dll and reo-movie-check.exe (the published v1.0.20
+    # package's, whose sources are unchanged) instead of building them with Visual Studio.
+    [string]$NativeHelpers = ''
 )
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
@@ -69,8 +72,13 @@ function Read-ValidationProof([string]$reportPath, [string]$manifestPath) {
 $firstValidation = Read-ValidationProof $ValidationReport $KitManifest
 if ($ValidationReportFile2 -and !$InputsFile2) { throw 'File #2 validation requires its input payload.' }
 $secondValidation = if ($InputsFile2) { Read-ValidationProof $ValidationReportFile2 $KitManifestFile2 } else { $null }
-& (Join-Path $PSScriptRoot 'build.ps1')
-if ($LASTEXITCODE) { throw 'Launcher build failed.' }
+if ($NativeHelpers) {
+    $nativeDirectory = (Resolve-Path -LiteralPath $NativeHelpers).Path
+} else {
+    & (Join-Path $PSScriptRoot 'build.ps1')
+    if ($LASTEXITCODE) { throw 'Launcher build failed.' }
+    $nativeDirectory = Join-Path $PSScriptRoot 'artifacts/native'
+}
 . (Join-Path $PSScriptRoot 'dotnet-sdk.ps1')
 $dotnet = Find-LauncherDotNet
 $selfContainedValue = $SelfContained.IsPresent.ToString().ToLowerInvariant()
@@ -85,8 +93,8 @@ if ($LASTEXITCODE) { throw 'Single-file launcher publish failed.' }
 $looseRuntime = @(Get-ChildItem -LiteralPath $Output -File | Where-Object {
     ($_.Extension -eq '.dll' -and $_.Name -ne 'XINPUT1_4.dll') -or $_.Name -like 'Outbreak.Launcher.*.json' })
 if ($looseRuntime.Count) { throw ('Single-file publish left runtime files beside the launcher: ' + ($looseRuntime.Name -join ', ')) }
-Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'artifacts/native/XINPUT1_4.dll') -Destination $Output
-Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'artifacts/native/reo-movie-check.exe') -Destination $Output
+Copy-Item -LiteralPath (Join-Path $nativeDirectory 'XINPUT1_4.dll') -Destination $Output
+Copy-Item -LiteralPath (Join-Path $nativeDirectory 'reo-movie-check.exe') -Destination $Output
 Copy-Item -LiteralPath $Inputs -Destination (Join-Path $Output 'build-inputs.zip')
 if ($InputsFile2) { Copy-Item -LiteralPath $InputsFile2 -Destination (Join-Path $Output 'build-inputs-file2.zip') }
 if ($SelfContained) {
