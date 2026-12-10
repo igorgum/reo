@@ -24,9 +24,9 @@ if ($InputsFile2) {
 $Server = (Resolve-Path -LiteralPath $Server).Path
 $Output = [IO.Path]::GetFullPath($Output)
 if (Test-Path -LiteralPath $Output) { throw 'Choose a new package directory.' }
-if ($Version -notmatch '^\d+\.\d+\.\d+$') { throw 'Use a numeric three-part version.' }
+if ($Version -notmatch '^\d+\.\d+\.\d+(\.\d+)?$') { throw 'Use a numeric three- or four-part version.' }
 if (!$ReleaseTag) { $ReleaseTag = 'v' + $Version }
-if ($ReleaseTag -notmatch '^v(?<numericVersion>\d+\.\d+\.\d+)(-[0-9A-Za-z.-]+)?$') { throw 'Invalid release tag.' }
+if ($ReleaseTag -notmatch '^v(?<numericVersion>\d+\.\d+\.\d+(\.\d+)?)(-[0-9A-Za-z.-]+)?$') { throw 'Invalid release tag.' }
 if ([version]$Matches['numericVersion'] -ne [version]$Version) { throw 'ReleaseTag must match the numeric Version.' }
 $dirty = & git -C $repo status --porcelain --untracked-files=normal --ignore-submodules=dirty
 if ($dirty) { throw 'Commit corresponding project sources before packaging.' }
@@ -141,8 +141,8 @@ foreach ($document in @('REQUIREMENTS.md','README.md','LICENSE','NOTICE.md')) {
 foreach ($document in @('REQUIREMENTS.md','README.md')) {
     $path = Join-Path $Output $document
     $text = [IO.File]::ReadAllText($path).Replace('(network/server/SETUP.md)', '(network-server/README.md)')
-    $text = $text.Replace('(docs/LOCAL_BUILDS.md)', "(https://github.com/Ninjacornix/reo/blob/$ReleaseTag/docs/LOCAL_BUILDS.md)")
-    $text = $text.Replace('(docs/FILE2_RANDOMIZER.md)', "(https://github.com/Ninjacornix/reo/blob/$ReleaseTag/docs/FILE2_RANDOMIZER.md)")
+    $text = $text.Replace('(docs/LOCAL_BUILDS.md)', "(https://github.com/igorgum/reo/blob/$ReleaseTag/docs/LOCAL_BUILDS.md)")
+    $text = $text.Replace('(docs/FILE2_RANDOMIZER.md)', "(https://github.com/igorgum/reo/blob/$ReleaseTag/docs/FILE2_RANDOMIZER.md)")
     [IO.File]::WriteAllText($path, $text, [Text.UTF8Encoding]::new($false))
 }
 $revision = (& git -C $repo rev-parse HEAD).Trim()
@@ -152,18 +152,18 @@ foreach ($license in Get-ChildItem -LiteralPath (Join-Path $repo 'LICENSES') -Fi
     [void]$notices.AppendLine([IO.File]::ReadAllText($license.FullName))
 }
 [void]$notices.AppendLine('===== Corresponding source downloads =====')
-[void]$notices.AppendLine("https://github.com/Ninjacornix/reo/archive/refs/tags/$ReleaseTag.tar.gz")
-[void]$notices.AppendLine("https://github.com/Ninjacornix/reo/releases/download/$ReleaseTag/RE-Outbreak-$ReleaseTag-Dependency-Sources.zip")
+[void]$notices.AppendLine("https://github.com/igorgum/reo/archive/refs/tags/$ReleaseTag.tar.gz")
+[void]$notices.AppendLine("https://github.com/igorgum/reo/releases/download/$ReleaseTag/RE-Outbreak-$ReleaseTag-Dependency-Sources.zip")
 [IO.File]::WriteAllText((Join-Path $Output 'THIRD-PARTY-NOTICES.txt'), $notices.ToString(), [Text.UTF8Encoding]::new($false))
 $noticePath = Join-Path $Output 'NOTICE.md'
-$noticeText = [IO.File]::ReadAllText($noticePath).Replace('(LICENSES/', "(https://github.com/Ninjacornix/reo/blob/$revision/LICENSES/")
+$noticeText = [IO.File]::ReadAllText($noticePath).Replace('(LICENSES/', "(https://github.com/igorgum/reo/blob/$revision/LICENSES/")
 [IO.File]::WriteAllText($noticePath, $noticeText, [Text.UTF8Encoding]::new($false))
 $publishLayout = if ($SelfContained) { 'self-contained-single-file' } else { 'framework-dependent-single-file' }
 $referenceBuildPassed = [bool]$firstValidation -and (!$InputsFile2 -or [bool]$secondValidation)
 $roomRoutesPassed = [bool]$firstValidation.roomRoutePassed -and (!$InputsFile2 -or [bool]$secondValidation.roomRoutePassed)
 $distribution = @{format=2; updateFormat=2; installMode='local-build'; layout=$publishLayout;
   selfContained=[bool]$SelfContained; releaseTag=$ReleaseTag;
-  version=$Version; platform='win-x64'; source='https://github.com/Ninjacornix/reo'; prerelease=$Prerelease;
+  version=$Version; platform='win-x64'; source='https://github.com/igorgum/reo'; prerelease=$Prerelease;
   bundledServer=$false; serverSourceBundled=$true; serverRuntime='external-python';
   automaticServerSetup=$true;
   automaticCompilerSetup=$true;

@@ -23,10 +23,10 @@ public record PackageFile(string Path, long Bytes, string Sha256);
 public record UpdatePlan(string Work, string Source, string Target, string Version, int ParentPid,
                          long ParentStarted);
 public static partial class Updates {
-    public const string Repository = "https://github.com/Ninjacornix/reo";
-    public const string LatestApi = "https://api.github.com/repos/Ninjacornix/reo/releases/latest";
-    public const string DefaultVersion = "1.0.20";
-    public const string DisplayName = "1.0 RC2";
+    public const string Repository = "https://github.com/igorgum/reo";
+    public const string LatestApi = "https://api.github.com/repos/igorgum/reo/releases/latest";
+    public const string DefaultVersion = "1.0.20.1";
+    public const string DisplayName = "1.0.20.1 (igorgum fork)";
     // The exact build: a release's tag (v1.0.20-rc0 shows as 1.0.20-rc0), or a developer build.
     public static string BuildLabel(string root) {
         try {
@@ -86,7 +86,7 @@ public static partial class Updates {
     DownloadUrl(Uri uri) => uri.Scheme == "https" && uri.IsDefaultPort
                             && uri.UserInfo.Length == 0 &&
                             uri.Host.Equals("github.com", StringComparison.OrdinalIgnoreCase) &&
-                            uri.AbsolutePath.StartsWith("/Ninjacornix/reo/releases/download/",
+                            uri.AbsolutePath.StartsWith("/igorgum/reo/releases/download/",
                                                         StringComparison.OrdinalIgnoreCase);
     static bool Hash(string? hash) => hash != null && Regex.IsMatch(hash, @"\A[0-9a-fA-F]{64}\z");
     public static LauncherRelease? ParseRelease(string json, Version installed,
@@ -163,7 +163,7 @@ public static partial class Updates {
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancel);
         timeout.CancelAfter(TimeSpan.FromSeconds(20));
         string endpoint = includePrereleases
-                              ? "https://api.github.com/repos/Ninjacornix/reo/releases?per_page=100"
+                              ? "https://api.github.com/repos/igorgum/reo/releases?per_page=100"
                               : LatestApi;
         using var response = await client.GetAsync(endpoint, timeout.Token).ConfigureAwait(false);
         if (response.StatusCode == HttpStatusCode.NotFound)

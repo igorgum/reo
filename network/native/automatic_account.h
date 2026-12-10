@@ -186,8 +186,11 @@ class Flow {
         if (button_ == Button::None)
             return {};
         attempts_++;
-        pressAt_ = now + .08;
-        releaseAt_ = now + .40;
+        // Held for at least one game update (30 Hz logic), then released for as long; the
+        // original menus take one press per released-then-held edge. A press missed by a
+        // slow frame leaves the menu where it was, so the next tick presses again.
+        pressAt_ = now + .05;
+        releaseAt_ = now + .10;
         return {button_};
     }
 };
